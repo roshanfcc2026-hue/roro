@@ -217,20 +217,20 @@ body{background:var(--bg);color:var(--ink)}
 .pc .pm.two{line-height:1.05;text-align:center;font-size:9.5px}
 .grid .pc.big .pm.two{font-size:12px}
 .pc .face .art .yr{margin-top:auto;font-family:var(--mono);font-size:15px;font-weight:600;color:#fff;letter-spacing:.06em}
-.chap.about{width:min(720px,calc(100vw - 36px))}
+.chap.about{width:min(600px,calc(100vw - 36px))}
 .chap .who{display:flex;align-items:center;gap:16px;margin:10px 0 10px}
 .chap .who img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px var(--c),0 0 22px color-mix(in srgb,var(--c) 55%,transparent)}
 .chap .who h2{font-size:clamp(26px,2.8vw,34px);margin:0 0 4px}
 .chap .tagline{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--c)}
-.chap.about p{font-size:13.5px;line-height:1.55}
+.chap.about p{font-size:14.5px;line-height:1.6}
 @media (max-height:780px) and (min-width:821px){.chap.about .tags2{display:none}.chap.about p{font-size:13px;line-height:1.5}}
 .chap .p2{margin-top:8px}
 .tags2{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tags2 span{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;padding:4px 8px;border-radius:6px;border:1px solid var(--line);color:#b9c7d6;background:rgba(255,255,255,.03)}
 .chap.about .facts{margin-top:12px}
-@media (max-width:820px){.chap .who img{width:58px;height:58px}.chap.about .p2,.chap.about .tags2{display:none}}
+@media (max-width:820px){.chap .who img{width:58px;height:58px}.chap.about .tags2{display:none}}
 .rack.side{padding-left:calc(clamp(18px,5vw,70px) + 560px)}
-@media (max-width:1100px){.rack.side{padding-left:clamp(18px,5vw,70px)}.chap.about .p2,.chap.about .tags2{display:none}}
+@media (max-width:1100px){.rack.side{padding-left:clamp(18px,5vw,70px)}.chap.about .tags2{display:none}}
 @media (max-width:820px){.pc .face .art .yr{font-size:12px;white-space:nowrap}}
 .chap .cv{margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px}
 .intro .legend button:hover{transform:translateY(-2px);border-color:#19e68c}
@@ -368,8 +368,8 @@ const ART=id=>'https://claude.ai/artifact/'+id;
 const CH=[
  {key:'edu',n:'01',label:'About me',region:'About me',years:'Architecture. Construction. Intelligence.',c:'#4da3ff',c2:'#123a6b',
   title:'Roshan Raj Kantharaja',portrait:'portrait',
-  p:'I’m a design-to-delivery professional with a background in architecture and a Master’s in Construction Management from the University of Southern California, guided by a deep passion for shaping the future of the built environment. I believe construction is not just about creating structures, but about building systems that inspire trust, drive sustainability and leave a lasting impact on communities. With a vision rooted in innovation and leadership, I aim to contribute to a new era of construction, one that embraces technology, environmental responsibility and human connection.',
-    p2:'Project engineer with 5+ years of experience across the owner, design and specialty contractor sides of construction, on commercial, mid-rise residential and institutional campus projects totaling more than $200M. I combine core project engineering (drawing review, RFIs, submittals, contract administration and closeout) with project controls: schedule development and updates, budget and cost tracking, change management and quantity verification. I build structured trackers and reports that turn field and billing data into clear cost and schedule insight, with a consistent focus on accuracy, documentation and delivering on time and within budget.',
+  p:'I started out drawing buildings in Bengaluru. Somewhere between the studio and the site, I got more curious about what happens after the drawings leave the desk: who builds it, what it really costs, and why it runs late.',
+    p2:'That question took me to a Master’s in Construction Management at USC, and onto more than $200M of commercial, residential and campus work from the owner, design and specialty-contractor sides. Today I’m a project engineer who reviews drawings, writes the RFIs and tracks the changes, then builds the trackers that turn field and billing data into clear cost and schedule calls. The goal hasn’t changed since the studio: buildings people can trust, delivered on time and on budget.',
   tags:['Project engineering','Project controls','Scheduling','Cost tracking','Change management','Architecture'],
   facts:[['5+','Years’ experience'],['$200M+','Project value'],['M.S. CM','USC']],
   cards:[
