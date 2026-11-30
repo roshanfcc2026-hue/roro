@@ -297,7 +297,7 @@ body{background:var(--bg);color:var(--ink)}
 .ticker .tape{display:inline-flex;gap:34px;padding-left:34px;animation:tape 60s linear infinite}
 .ticker span{color:#8796a8}.ticker b{color:#e6f0f7;font-weight:600;margin:0 6px}.ticker i{font-style:normal;color:#19e68c}.ticker i.dn{color:#ff5c7a}
 @keyframes tape{to{transform:translateX(-50%)}}
-.rack{bottom:calc(clamp(10px,3vh,28px) + 28px)}
+.ticker{display:none}
 .scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
 </style>
 </head>
@@ -317,7 +317,6 @@ body{background:var(--bg);color:var(--ink)}
     <svg id="map" viewBox="0 0 3500 1800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
     <div class="vignette"></div>
     <div class="scan"></div>
-    <div class="ticker"><div class="tape" id="tape"></div></div>
     <div class="prog" id="prog"></div>
     <div class="intro" id="intro">
       <div class="kicker">Roshan Raj Kantharaja · Los Angeles</div>
@@ -515,7 +514,7 @@ const chapEls=[...document.querySelectorAll('.chap')],rackEls=[...document.query
 /* ---------- ticker ---------- */
 const TK=[['RRK.EDU','M.S. CM · USC','▲ 2023–25'],['RRK.ARCH','B.ARCH · REVA','▲ 2017–22'],['PILOT','240 RUNS','▲ 4 MODELS'],['P4.FORMAT','30/40 PASS','▼ 10 FAIL'],['CY.INVOICED','142,680','▲'],['JOBS','19 TRACKED','▲'],['TICKETS','12,642 PARSED','▲'],['SCHEDULES','23 OUTBUILD','▲'],['BEI/SPI','LIVE CHECKS','▲'],['USCxTECHSTARS','TOP 10','▲'],['LEED','GREEN ASSOC.','▲'],['STATUS','OPEN TO ROLES','▲ LA']];
 const tk=TK.map(t=>`<span>${t[0]}<b>${t[1]}</b><i class="${t[2][0]==='▼'?'dn':''}">${t[2]}</i></span>`).join('');
-$('tape').innerHTML=tk+tk;
+
 /* ---------- passport ---------- */
 const KEY='rrk-route-v1';let got=[];try{got=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 const stEls=[...document.querySelectorAll('.pp .st')];
