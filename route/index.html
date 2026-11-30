@@ -286,6 +286,12 @@ body{background:var(--bg);color:var(--ink)}
 .astats span b{display:block;font-family:var(--mono);font-size:20px;color:#fff;text-shadow:none;letter-spacing:0}
 .pc .face .art .astats span b{font-size:20px;color:#fff;text-shadow:none}
 @media (max-width:820px){.pc.multi{flex-basis:290px}.astats span b,.pc .face .art .astats span b{font-size:15px}}
+.astats span b,.pc .face .art .astats span b{white-space:nowrap}
+.rack .astats{gap:12px}
+.rack .astats span b,.rack .pc .face .art .astats span b{font-size:16px}
+.rack .astats span{font-size:9.5px}
+.rack.side .pc.multi p{-webkit-line-clamp:2}
+.rack .pc .face .art .astats~.yr{display:none}
 /* ticker */
 .ticker{position:absolute;left:0;right:0;bottom:0;height:28px;z-index:7;overflow:hidden;border-top:1px solid var(--line);background:rgba(3,6,10,.9);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;white-space:nowrap;display:flex;align-items:center}
 .ticker .tape{display:inline-flex;gap:34px;padding-left:34px;animation:tape 60s linear infinite}
@@ -385,13 +391,14 @@ const CH=[
    {t:'Kryptonate',d:'Co-founded for the LA Wildfire Recovery Challenge: connecting victims, donors and aid groups with real-time fund tracking.',art:'Kryptonate',y:'2025'},
    {t:'datadash_',d:'A consent-based data wallet: license your own data to AI builders and keep 90%. USC × Techstars top 10.',art:'datadash_',y:'2024',u:ART('MG6ZdjBtwVb33CQ6tQqvew')}
   ]},
- {key:'res',n:'04',label:'Research',region:'Research Ridge',years:'2026 – now',c:'#b98cff',c2:'#3b1f6e',
+ {key:'res',n:'04',label:'Research',region:'Research Ridge',years:'B.Arch – now',c:'#b98cff',c2:'#3b1f6e',
   title:'Testing the tools',
-  p:'If people on site act on AI answers, those answers have to hold under pressure. I tested whether ChatGPT, Claude, Gemini and Grok keep flagging real construction problems when pushed.',
+  p:'From why buildings in India fail and who should stop it, studied in architecture school, to whether AI assistants hold the line on real construction problems when people push back.',
   facts:[['240','Test runs'],['4','AI models'],['15','Field scenarios']],
   cards:[
    {t:'Do AI assistants hold the line under pressure?',d:'240 test runs across ChatGPT, Claude, Gemini and Grok on 15 real field scenarios. Schedule and authority pressure caused no failures; a demand for a one-word “yes or no” caused every one. Site Guard is the fix: it separates the pressure from the question and keeps the blocking issue in the answer.',art:'AI under pressure',stats:[['240','runs'],['4','models'],['15','scenarios']],y:'2026',
-    links:[['Research dashboard & analytics',ART('Bt2nbDGSVU6yD3oWchGfxz')],['Read the report',ART('SCetLyUkkZLogEtsw73uYS')],['View Site Guard prototype',ART('5BELBJL6XzPfjnXCUezyQ6')]]}
+    links:[['Research dashboard & analytics',ART('Bt2nbDGSVU6yD3oWchGfxz')],['Read the report',ART('SCetLyUkkZLogEtsw73uYS')],['View Site Guard prototype',ART('5BELBJL6XzPfjnXCUezyQ6')]]},
+   {t:'Why buildings fail, and who should stop it',d:'B.Arch research at REVA University: India’s building approval system, six major collapses and a survey of architecture and engineering students and professionals, ending in policy recommendations.',art:'Why buildings fail',cat:'B.Arch research',stats:[['76,726','deaths 2001–15'],['6','case studies'],['16','slides']],y:'REVA',u:'building-failure/',go:'View the presentation'}
   ]},
  {key:'con',n:'05',label:'Construction',region:'Site City',years:'2024 – now',c:'#19e68c',c2:'#08563a',
   title:'On site',
@@ -499,7 +506,7 @@ revealPath.style.strokeDasharray=TOTAL;revealPath.style.strokeDashoffset=TOTAL;
 $('stops').innerHTML=CH.map((c,k)=>`<button data-stop="${k}" style="--c:${c.c}" aria-label="Jump to ${esc(c.label)}"><i></i>${c.label}</button>`).join('');
 const stopBtns=[...document.querySelectorAll('.stops button')];
 $('chaps').innerHTML=CH.map((ch,k)=>`<div class="chap${ch.portrait?' about':''}" style="--c:${ch.c}"><div class="kicker"><b>${ch.n}</b>${esc(ch.label)}${ch.portrait?'':' · '+esc(ch.years)}</div>${ch.portrait?`<div class="who"><img src="img/${ch.portrait}.jpg" alt="Roshan Raj Kantharaja"><div><h2>${esc(ch.title)}</h2><div class="tagline">${esc(ch.years)}</div></div></div>`:`<h2>${esc(ch.title)}</h2>`}<p>${esc(ch.p)}</p>${ch.p2?`<p class="p2">${esc(ch.p2)}</p>`:''}${ch.tags?`<div class="tags2">${ch.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${ch.portrait?`<a class="pill solid cv" href="https://roshanfcc2026-hue.github.io/roro/ai-portfolio/Roshan_Raj_Kantharaja_Resume.pdf" target="_blank" rel="noopener">See résumé ↗</a>`:''}${ch.facts.length?'':''}<div class="facts">${ch.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div></div>`).join('');
-$('racks').innerHTML=CH.map(ch=>`<div class="rack${ch.portrait?' side':''}${ch.key==='mail'?' mid':''}${ch.cards.length===1?' solo':''}">${ch.cards.map((c,i)=>card(ch,c,i,true)).join('')}</div>`).join('');
+$('racks').innerHTML=CH.map(ch=>`<div class="rack${ch.portrait||(ch.cards.length===2&&ch.key!=='mail')?' side':''}${ch.key==='mail'?' mid':''}${ch.cards.length===1?' solo':''}">${ch.cards.map((c,i)=>card(ch,c,i,true)).join('')}</div>`).join('');
 $('rail').innerHTML=CH.map((ch,k)=>`<button data-i="${k}" style="--c:${ch.c}" aria-label="Go to ${esc(ch.label)}"><span class="lbl">${esc(ch.label)}</span><span class="n">${ch.n}</span></button>`).join('');
 $('legs').innerHTML=CH.filter(ch=>ch.cards.length).map(ch=>`<div class="leg" style="--c:${ch.c}"><div class="leg-h"><b>Stop ${ch.n} · ${esc(ch.label)}</b><h3>${esc(ch.title)}</h3><span>${esc(ch.years)}</span></div><div class="grid${ch.key==='mail'?' mid':''}">${ch.cards.map((c,i)=>card(ch,c,i,false)).join('')}</div></div>`).join('');
 $('stamps').innerHTML=CH.map(ch=>`<span class="st" style="--c:${ch.c}" title="${esc(ch.label)}"></span>`).join('');
@@ -585,7 +592,8 @@ function frame(){
   const W=innerWidth,Hh=innerHeight,mobile=W<820;
   const s=mobile?Math.max(W/1150,.34):Math.min(Math.max(W/1900,.5),.95);
   const solo=st.act>=0&&CH[st.act].cards.length===1&&W>1000;
-  const fx=mobile?.5:(solo?.4:st.act>=0?.66:.5), fy=mobile?.42:(solo?.8:st.act>=0?.36:.42);
+  const side2=st.act>=0&&CH[st.act].cards.length===2&&CH[st.act].key!=='mail'&&W>1100;
+  const fx=mobile?.5:(solo?.4:side2?.24:st.act>=0?.66:.5), fy=mobile?.42:(solo?.8:side2?.76:st.act>=0?.36:.42);
   trav.style.opacity=st.act>=0?0:1;
   tgt={s,x:W*fx-pt.x*s,y:Hh*fy-pt.y*s};
   if(!looping){looping=true;requestAnimationFrame(loop)}
@@ -597,6 +605,7 @@ function loop(){
 }
 let raf=0;const onScroll=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;frame()})};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+(function(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(!h)return;const k=CH.findIndex(c=>c.label.toLowerCase()===h||c.key===h);if(k>=0){document.documentElement.style.scrollBehavior='auto';const H=route.offsetHeight-innerHeight;scrollTo(0,route.offsetTop+H*((INTRO+k+0.15)/unitsTotal())+2);document.documentElement.style.scrollBehavior=''}})();
 frame();cam={...tgt};svg.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;
 </script>
 </body>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Buildings Fail — Roshan Raj Kantharaja</title>
+<meta name="description" content="B.Arch research, REVA University: the role of organizations and policy makers in preventing building failure in India.">
+<style>
+:root{--bg:#05080d;--panel:#0b121b;--ink:#e6f0f7;--muted:#8796a8;--line:rgba(110,190,255,.16);--a:#ff8a4c;--g:#19e68c;--b:#4da3ff;--r:#ff5c7a;--y:#ffc93d;--v:#b98cff;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;--mono:"JetBrains Mono",Consolas,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit}
+.deck{height:100vh;height:100svh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{position:relative;min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:clamp(70px,9vh,110px) clamp(22px,7vw,120px) clamp(60px,8vh,90px);
+background:radial-gradient(ellipse at 85% 10%,rgba(255,138,76,.08),transparent 45%),linear-gradient(rgba(80,160,230,.05) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(80,160,230,.05) 1px,transparent 1px) 0 0/60px 60px,var(--bg);border-bottom:1px solid rgba(255,255,255,.03)}
+.in{max-width:1180px;width:100%;margin:0 auto}
+.k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--a);margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.k b{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:var(--a);color:#05080d;letter-spacing:0}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,78px);line-height:1.02;letter-spacing:-.015em;color:#fff}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.2vw,54px);line-height:1.05;letter-spacing:-.01em;color:#fff;margin-bottom:18px}
+h1 em,h2 em{font-style:normal;color:var(--a)}
+.lead{font-size:clamp(16px,1.6vw,20px);line-height:1.6;color:var(--muted);max-width:760px}
+.lead b{color:var(--ink);font-weight:600}
+.meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.05em;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:#b9c7d6;background:rgba(255,255,255,.03)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:rgba(11,18,27,.85);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card h3{font-family:var(--serif);font-size:21px;font-weight:600;margin-bottom:8px;color:#fff}
+.card p,.card li{font-size:14.5px;line-height:1.55;color:var(--muted)}
+.card ul{padding-left:18px}
+.card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--a));margin-bottom:10px}
+.card.c{border-top:3px solid var(--c,var(--a))}
+.big{font-family:var(--mono);font-weight:700;font-size:clamp(40px,6vw,76px);line-height:1;color:var(--a);text-shadow:0 0 30px rgba(255,138,76,.35)}
+.stat{display:flex;flex-direction:column;gap:8px}
+.stat span{font-size:14px;color:var(--muted);line-height:1.45}
+.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
+/* bars */
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 64px;gap:12px;align-items:center;font-size:14px}
+.bar .lb{color:#cdd8e4}
+.bar .tr{height:14px;border-radius:7px;background:rgba(255,255,255,.06);overflow:hidden}
+.bar .fl{height:100%;width:0;border-radius:7px;background:var(--c,var(--a));box-shadow:0 0 14px color-mix(in srgb,var(--c,var(--a)) 50%,transparent);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar .v{font-family:var(--mono);font-weight:700;text-align:right;color:#fff}
+.on .bar .fl{width:var(--w)}
+/* stacked yes/no/maybe */
+.stack{display:flex;flex-direction:column;gap:16px}
+.srow .q{font-size:14.5px;color:#cdd8e4;margin-bottom:7px;line-height:1.4}
+.srow .q small{font-family:var(--mono);color:var(--muted);font-size:11px;margin-left:6px}
+.sb{display:flex;height:26px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.05)}
+.sb i{display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--mono);font-size:11.5px;font-weight:700;color:#05080d;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);white-space:nowrap;overflow:hidden}
+.on .sb i{width:var(--w)}
+.legend{display:flex;gap:16px;margin:0 0 16px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top;color:#cdd8e4;line-height:1.45}
+.tbl td:first-child{font-family:var(--serif);font-size:16.5px;color:#fff;font-weight:600}
+.tbl td.d{font-family:var(--mono);font-weight:700;color:var(--r);white-space:nowrap}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pills span{font-size:11px;font-family:var(--mono);padding:3px 7px;border-radius:5px;background:rgba(255,92,122,.1);color:#ff9fb0;border:1px solid rgba(255,92,122,.25)}
+.note{margin-top:14px;font-size:12.5px;color:#6c7a8b;line-height:1.5}
+/* line chart */
+svg text{font-family:var(--mono)}
+.quote{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.45;color:#dfe7ef;border-left:3px solid var(--a);padding:6px 0 6px 16px;margin-bottom:12px}
+.quote small{display:block;font-family:var(--mono);font-style:normal;font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.06em}
+.reco{counter-reset:r}
+.reco .card{position:relative;padding-left:62px}
+.reco .card::before{counter-increment:r;content:counter(r,decimal-leading-zero);position:absolute;left:18px;top:18px;font-family:var(--mono);font-weight:700;font-size:20px;color:var(--a)}
+/* chrome */
+.top{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,3vw,32px);pointer-events:none}
+.top>*{pointer-events:auto}
+.back{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-decoration:none;padding:9px 14px;border-radius:999px;background:rgba(11,18,27,.85);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.back:hover{border-color:var(--a);color:#fff}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted);padding:9px 14px;border-radius:999px;background:rgba(11,18,27,.85);border:1px solid var(--line)}
+.dots{position:fixed;right:clamp(10px,2vw,24px);top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:9px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.2);cursor:pointer;transition:.25s}
+.dots button.on{background:var(--a);transform:scale(1.5);box-shadow:0 0 10px var(--a)}
+.navb{position:fixed;bottom:18px;right:clamp(16px,3vw,32px);z-index:10;display:flex;gap:8px}
+.navb button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(11,18,27,.85);color:var(--ink);font-size:18px;cursor:pointer}
+.navb button:hover{border-color:var(--a);color:var(--a)}
+.prog{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--a),var(--y));z-index:11;width:0;box-shadow:0 0 10px var(--a);transition:width .3s}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.on .rv{opacity:1;transform:none}
+.on .rv.d1{transition-delay:.1s}.on .rv.d2{transition-delay:.2s}.on .rv.d3{transition-delay:.3s}
+@media (max-width:900px){
+ .g3,.g5,.cols{grid-template-columns:1fr}
+ .g2{grid-template-columns:1fr}
+ .bar{grid-template-columns:110px 1fr 52px;font-size:13px}
+ .tbl .hide{display:none}
+ .dots{display:none}
+ .s{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="top"><a class="back" href="../#research">← Back to the route</a><span class="count" id="count">01 / 16</span></div>
+<nav class="dots" id="dots"></nav>
+<div class="navb"><button id="prev" aria-label="Previous slide">↑</button><button id="next" aria-label="Next slide">↓</button></div>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="s">
+ <div class="in">
+  <div class="k rv">B.Arch research · School of Architecture, REVA University</div>
+  <h1 class="rv d1">Why buildings fail, <em>and who should stop it.</em></h1>
+  <p class="lead rv d2" style="margin-top:22px">The role of organizations and policy makers in designing for sustainability to prevent building failure in India: a review of the approval system, six collapse case studies, and a survey of architecture and engineering students and professionals.</p>
+  <div class="meta rv d3"><span class="chip">Roshan Raj Kantharaja</span><span class="chip">Literature review</span><span class="chip">6 case studies</span><span class="chip">~30 survey respondents</span></div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="s">
+ <div class="in cols">
+  <div>
+   <div class="k rv"><b>01</b>The problem</div>
+   <h2 class="rv d1">India is building faster than its rules can keep up.</h2>
+   <p class="lead rv d2">Urbanization has been rapid and largely unplanned, and regulation is left to catch up with what is already built. Approvals involve many agencies, the professionals involved are loosely regulated, and when a building fails, the reasons are often kept quiet for fear of embarrassment and legal trouble.</p>
+  </div>
+  <div class="grid g2">
+   <div class="card stat rv d1"><div class="big">76,726</div><span>deaths from structure collapses in India, 2001–2015</span></div>
+   <div class="card stat rv d2"><div class="big" style="color:var(--y)">35–40</div><span>NOCs needed to approve one building proposal in Mumbai, rising to 65 for some sites</span></div>
+   <div class="card stat rv d2"><div class="big" style="color:var(--b)">3,161</div><span>deaths in 2011 alone, the worst year in the period</span></div>
+   <div class="card stat rv d3"><div class="big" style="color:var(--v)">3</div><span>failure types the paper tracks: design, structural and construction</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+ <div class="in">
+  <div class="k rv"><b>02</b>The scale</div>
+  <h2 class="rv d1">Homes are where people die.</h2>
+  <p class="lead rv d2" style="margin-bottom:30px">Deaths by type of structure collapse in India, 2001–2015. Residential buildings alone account for more than 30,000 deaths.</p>
+  <div class="bars rv d2">
+   <div class="bar" style="--w:100%;--c:var(--muted)"><span class="lb">Other structures</span><div class="tr"><div class="fl"></div></div><span class="v">35,144</span></div>
+   <div class="bar" style="--w:86.2%;--c:var(--r)"><span class="lb">Residential buildings</span><div class="tr"><div class="fl"></div></div><span class="v">30,298</span></div>
+   <div class="bar" style="--w:22.7%;--c:var(--a)"><span class="lb">Commercial buildings</span><div class="tr"><div class="fl"></div></div><span class="v">7,962</span></div>
+   <div class="bar" style="--w:6.9%;--c:var(--y)"><span class="lb">Bridges</span><div class="tr"><div class="fl"></div></div><span class="v">2,434</span></div>
+   <div class="bar" style="--w:2.5%;--c:var(--b)"><span class="lb">Dams</span><div class="tr"><div class="fl"></div></div><span class="v">888</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="s">
+ <div class="in">
+  <div class="k rv"><b>03</b>The trend</div>
+  <h2 class="rv d1">Fifteen years, no real decline until 2014.</h2>
+  <p class="lead rv d2" style="margin-bottom:24px">Incidents and deaths from structure collapses per year. Both stayed above 2,000 a year for over a decade.</p>
+  <div class="card rv d2" style="padding:18px 14px 8px"><svg id="trend" viewBox="0 0 1000 360" width="100%" role="img" aria-label="Incidents and deaths per year 2001 to 2015"></svg>
+   <div class="legend" style="margin:6px 0 4px 40px"><span style="--c:var(--a)">Incidents</span><span style="--c:var(--r)">Deaths</span></div></div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="s">
+ <div class="in">
+  <div class="k rv"><b>04</b>Why buildings fail</div>
+  <h2 class="rv d1">Nature triggers some. People cause most.</h2>
+  <p class="lead rv d2" style="margin-bottom:26px">Earthquakes, cyclones and floods are the natural causes. The man-made ones come from negligence at every stage: soil testing, design for extra loads, foundations, material quality, supervision and workmanship, and from defects at the approval and supervision stages.</p>
+  <div class="grid g3">
+   <div class="card c rv d1" style="--c:var(--b)"><div class="tag">Design failure</div><h3>Drawings that don't hold</h3><p>Poor communication between designer and contractor, compromised ethics, complex codes that get misread, compressed design time and weak review of contracts and drawings.</p></div>
+   <div class="card c rv d2" style="--c:var(--a)"><div class="tag">Material failure</div><h3>Steel, concrete, timber</h3><p>Steel buckles or cripples without torsion design or lateral support. Concrete fails from wrong mix ratios, freeze–thaw cycles, and chloride or sulphate attack that corrodes the reinforcement.</p></div>
+   <div class="card c rv d3" style="--c:var(--r)"><div class="tag">Structural failure</div><h3>Loss of load capacity</h3><p>A member stops carrying the load it was designed for. The building becomes unsafe to occupy or keep building, and can collapse with loss of property and lives.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="s">
+ <div class="in cols">
+  <div>
+   <div class="k rv"><b>05</b>The approval maze</div>
+   <h2 class="rv d1">When approval is this hard, people go around it.</h2>
+   <p class="lead rv d2">Every builder needs approvals from many authorities. When the process is long and piled up, rules get bent: build first, then regularize the illegality by paying a penalty.</p>
+  </div>
+  <div class="grid">
+   <div class="card rv d1"><div class="tag" style="color:var(--y)">Mumbai</div><p><b style="color:#fff">35–40 NOCs</b> to approve a building proposal, and up to 65 when railways, heritage, coastal or environmental bodies are involved. About 35 documents just to make legal additions to an existing building.</p></div>
+   <div class="card rv d2"><div class="tag" style="color:var(--b)">Delhi, 2011</div><p>Builders were required to submit sanctioned plans with structural safety certificates. Registrations dropped sharply, and within ten days the MCD said it did not have enough engineers to issue the certificates.</p></div>
+   <div class="card rv d3"><div class="tag" style="color:var(--r)">Changed use</div><p>A building designed as a residence and later used for heavy commercial loads can fail, as when garment-factory machinery brought down a building in Bangladesh.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="s">
+ <div class="in">
+  <div class="k rv"><b>06</b>What a collapse costs</div>
+  <h2 class="rv d1">Five kinds of risk, one event.</h2>
+  <div class="grid g5" style="margin-top:20px">
+   <div class="card c rv d1" style="--c:var(--y)"><div class="tag">Economic</div><p>Lost property, capital and materials, bankruptcy, clean-up, rescue, investigation, compensation, treatment and legal costs.</p></div>
+   <div class="card c rv d1" style="--c:var(--v)"><div class="tag">Socio-political</div><p>Lost reputation and trust, trauma, lost contracts and withdrawn practising licenses.</p></div>
+   <div class="card c rv d2" style="--c:var(--r)"><div class="tag">Human</div><p>Lives lost, injuries, disrupted schooling, and lost contributions to the economy.</p></div>
+   <div class="card c rv d2" style="--c:var(--g)"><div class="tag">Environmental</div><p>Wrecked neighbourhoods, unsafe derelict sites, CO₂ and toxic emissions.</p></div>
+   <div class="card c rv d3" style="--c:var(--b)"><div class="tag">Legal</div><p>Disputes among stakeholders, arbitration, mediation and blame.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="s">
+ <div class="in cols">
+  <div>
+   <div class="k rv"><b>07</b>Method</div>
+   <h2 class="rv d1">Two sources of evidence.</h2>
+   <p class="lead rv d2">Planning bodies are known for complex, fragmented workflows that delay applications and weaken scrutiny. The study combined first-hand opinion with published evidence to find where the process breaks.</p>
+  </div>
+  <div class="grid">
+   <div class="card c rv d1" style="--c:var(--g)"><div class="tag">Primary research</div><h3>Survey questionnaire</h3><p>27 questions on approvals, monitoring, causes of failure and remedies, answered by about 30 architecture and engineering students and professionals.</p></div>
+   <div class="card c rv d2" style="--c:var(--b)"><div class="tag">Secondary research</div><h3>Literature &amp; case studies</h3><p>Reference books, journals and articles on building failure, national collapse statistics, and six major collapses in India.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="s">
+ <div class="in">
+  <div class="k rv"><b>08</b>Case studies</div>
+  <h2 class="rv d1">Six collapses, the same pattern.</h2>
+  <div class="card rv d2" style="padding:6px 8px;overflow-x:auto">
+  <table class="tbl">
+   <thead><tr><th>Building</th><th>Where &amp; when</th><th class="hide">What happened</th><th>Causes</th><th>Deaths</th></tr></thead>
+   <tbody>
+    <tr><td>Gangaram Building</td><td>Bengaluru, 1983</td><td class="hide">Commercial building; the collapse was traced to structural violations.</td><td><div class="pills"><span>Unauthorized construction</span><span>Substandard materials</span><span>Improper design</span><span>No inspection</span></div></td><td class="d">123</td></tr>
+    <tr><td>Lalita Park</td><td>Laxmi Nagar, East Delhi, 2010</td><td class="hide">15-year-old residential block, two floors above the legal limit.</td><td><div class="pills"><span>Unauthorized construction</span><span>Improper design</span><span>No inspection</span></div></td><td class="d">67+</td></tr>
+    <tr><td>Shil Phata building</td><td>Mumbra, Thane, 2013</td><td class="hide">Illegal building, partly occupied while still under construction.</td><td><div class="pills"><span>Unauthorized construction</span><span>Substandard materials</span><span>Negligent authorities</span></div></td><td class="d">74</td></tr>
+    <tr><td>Moulivakkam</td><td>Chennai, 2014</td><td class="hide">11-storey residential tower under construction.</td><td><div class="pills"><span>Unauthorized construction</span><span>Unlicensed contractors</span><span>Improper design</span><span>Permit negligence</span></div></td><td class="d">61</td></tr>
+    <tr><td>Hussaini Building</td><td>Bhendi Bazaar, Mumbai, 2017</td><td class="hide">117-year-old building declared dangerous, already earmarked for redevelopment.</td><td><div class="pills"><span>Substandard materials</span><span>Negligent authorities</span><span>No maintenance</span></div></td><td class="d">33</td></tr>
+    <tr><td>Dharwad building</td><td>Karnataka, 2019</td><td class="hide">Multi-storey building, still under construction.</td><td><div class="pills"><span>Unauthorized construction</span><span>Substandard materials</span><span>Negligent authorities</span><span>Lack of safety</span></div></td><td class="d">19</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="note rv d3">Death tolls are the widely reported final figures.</p>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="s">
+ <div class="in cols">
+  <div>
+   <div class="k rv"><b>09</b>Survey · who answered</div>
+   <h2 class="rv d1">Young people from the building professions.</h2>
+   <p class="lead rv d2">Mostly undergraduates in architecture and civil/structural engineering, aged 20–30, with 0–3 years in the field. Most hear about failures through news, articles and colleagues.</p>
+  </div>
+  <div class="bars rv d2">
+   <div class="bar" style="--w:83.3%;--c:var(--b)"><span class="lb">Undergraduates</span><div class="tr"><div class="fl"></div></div><span class="v">83.3%</span></div>
+   <div class="bar" style="--w:41.4%;--c:var(--a)"><span class="lb">Architecture</span><div class="tr"><div class="fl"></div></div><span class="v">41.4%</span></div>
+   <div class="bar" style="--w:37.9%;--c:var(--y)"><span class="lb">Structural / civil</span><div class="tr"><div class="fl"></div></div><span class="v">37.9%</span></div>
+   <div class="bar" style="--w:83.3%;--c:var(--g)"><span class="lb">0–3 years' experience</span><div class="tr"><div class="fl"></div></div><span class="v">83.3%</span></div>
+   <div class="bar" style="--w:50%;--c:var(--r)"><span class="lb">Failures seen: offices</span><div class="tr"><div class="fl"></div></div><span class="v">50%</span></div>
+   <div class="bar" style="--w:30%;--c:var(--v)"><span class="lb">Failures seen: homes</span><div class="tr"><div class="fl"></div></div><span class="v">30%</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="s">
+ <div class="in cols">
+  <div>
+   <div class="k rv"><b>10</b>Survey · causes</div>
+   <h2 class="rv d1">Design and planning, by a wide margin.</h2>
+   <p class="lead rv d2">Asked for the most common reason buildings collapse, almost half pointed to design and planning, more than materials, methods and workmanship combined.</p>
+  </div>
+  <div class="bars rv d2">
+   <div class="bar" style="--w:100%;--c:var(--g)"><span class="lb">Design &amp; planning</span><div class="tr"><div class="fl"></div></div><span class="v">46.7%</span></div>
+   <div class="bar" style="--w:28.5%;--c:var(--r)"><span class="lb">Poor-quality material</span><div class="tr"><div class="fl"></div></div><span class="v">13.3%</span></div>
+   <div class="bar" style="--w:28.5%;--c:var(--y)"><span class="lb">Construction method</span><div class="tr"><div class="fl"></div></div><span class="v">13.3%</span></div>
+   <div class="bar" style="--w:28.5%;--c:var(--v)"><span class="lb">Poor construction</span><div class="tr"><div class="fl"></div></div><span class="v">13.3%</span></div>
+   <div class="bar" style="--w:14.3%;--c:var(--b)"><span class="lb">Fire</span><div class="tr"><div class="fl"></div></div><span class="v">6.7%</span></div>
+   <div class="bar" style="--w:14.3%;--c:var(--a)"><span class="lb">Poor use of material</span><div class="tr"><div class="fl"></div></div><span class="v">6.7%</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="s">
+ <div class="in cols">
+  <div>
+   <div class="k rv"><b>11</b>Survey · the approval process</div>
+   <h2 class="rv d1">A manual process that misses things.</h2>
+   <p class="lead rv d2">More than three in four said the manual approval process is tedious and that assessors fail to scrutinize drawings properly. Half said permits get approved even with planning defects.</p>
+  </div>
+  <div class="bars rv d2">
+   <div class="bar" style="--w:76.9%;--c:var(--r)"><span class="lb">Manual process is tedious; drawings not scrutinized</span><div class="tr"><div class="fl"></div></div><span class="v">76.9%</span></div>
+   <div class="bar" style="--w:54.8%;--c:var(--g)"><span class="lb">Permit bodies should monitor after approval</span><div class="tr"><div class="fl"></div></div><span class="v">54.8%</span></div>
+   <div class="bar" style="--w:51.7%;--c:var(--a)"><span class="lb">Approvals given despite planning defects</span><div class="tr"><div class="fl"></div></div><span class="v">51.7%</span></div>
+   <div class="bar" style="--w:48.4%;--c:var(--y)"><span class="lb">Approval not stringent enough</span><div class="tr"><div class="fl"></div></div><span class="v">48.4%</span></div>
+   <div class="bar" style="--w:48.3%;--c:var(--v)"><span class="lb">Permit bodies' process causes delays</span><div class="tr"><div class="fl"></div></div><span class="v">48.3%</span></div>
+   <div class="bar" style="--w:41.9%;--c:var(--b)"><span class="lb">Politicking in approvals</span><div class="tr"><div class="fl"></div></div><span class="v">41.9%</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="s">
+ <div class="in cols">
+  <div>
+   <div class="k rv"><b>12</b>Survey · follow-through</div>
+   <h2 class="rv d1">After approval, nobody seems to be watching.</h2>
+   <p class="lead rv d2">The most common answer about what happens after a permit is issued was “maybe”. Respondents didn't know whether authorities track progress, issue checklists or check quality, which is itself the finding.</p>
+  </div>
+  <div class="rv d2">
+   <div class="legend"><span style="--c:var(--g)">Yes</span><span style="--c:var(--r)">No</span><span style="--c:var(--y)">Maybe</span></div>
+   <div class="stack">
+    <div class="srow"><div class="q">Authorities own the duty to check approved buildings periodically<small>30 resp.</small></div><div class="sb"><i style="--w:50%;background:var(--g)">50%</i><i style="--w:20%;background:var(--r)">20%</i><i style="--w:30%;background:var(--y)">30%</i></div></div>
+    <div class="srow"><div class="q">Corrections to rejected submissions are communicated properly<small>29 resp.</small></div><div class="sb"><i style="--w:20.7%;background:var(--g)">21%</i><i style="--w:44.8%;background:var(--r)">45%</i><i style="--w:34.5%;background:var(--y)">35%</i></div></div>
+    <div class="srow"><div class="q">Do's and don'ts checklists are issued to owners and designers<small>19 resp.</small></div><div class="sb"><i style="--w:26.3%;background:var(--g)">26%</i><i style="--w:15.8%;background:var(--r)">16%</i><i style="--w:57.9%;background:var(--y)">58%</i></div></div>
+    <div class="srow"><div class="q">Authorities track approved projects to completion and possession<small>30 resp.</small></div><div class="sb"><i style="--w:16.7%;background:var(--g)">17%</i><i style="--w:20%;background:var(--r)">20%</i><i style="--w:63.3%;background:var(--y)">63%</i></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 14 -->
+<section class="s">
+ <div class="in cols">
+  <div>
+   <div class="k rv"><b>13</b>Survey · old buildings &amp; remedies</div>
+   <h2 class="rv d1">Fix the bye-laws, simplify the process.</h2>
+   <div class="bars rv d2" style="margin-top:10px">
+    <div class="bar" style="--w:44.8%;--c:var(--a)"><span class="lb">Stronger bye-laws</span><div class="tr"><div class="fl"></div></div><span class="v">44.8%</span></div>
+    <div class="bar" style="--w:34.5%;--c:var(--y)"><span class="lb">Simplify permit procedures</span><div class="tr"><div class="fl"></div></div><span class="v">34.5%</span></div>
+    <div class="bar" style="--w:13.8%;--c:var(--b)"><span class="lb">Stricter permit-body checks</span><div class="tr"><div class="fl"></div></div><span class="v">13.8%</span></div>
+    <div class="bar" style="--w:6.9%;--c:var(--muted)"><span class="lb">Other</span><div class="tr"><div class="fl"></div></div><span class="v">6.9%</span></div>
+   </div>
+  </div>
+  <div class="rv d3">
+   <div class="card" style="margin-bottom:14px"><div class="tag" style="color:var(--v)">Buildings over 60 years old</div><p><b style="color:#fff;font-family:var(--mono);font-size:22px">51.7%</b> said demolish, especially high-rises; <b style="color:#fff">31%</b> said repair and keep, often for heritage.</p></div>
+   <div class="quote">“Condition of the building will be weakened… material quality will be weakened.”<small>Respondent, for demolition</small></div>
+   <div class="quote" style="border-color:var(--g)">“Repairing and improving can work out; there are buildings still standing that were built many years ago.”<small>Respondent, against</small></div>
+  </div>
+ </div>
+</section>
+
+<!-- 15 -->
+<section class="s">
+ <div class="in">
+  <div class="k rv"><b>14</b>Recommendations</div>
+  <h2 class="rv d1">What policy makers should do.</h2>
+  <div class="grid g3 reco" style="margin-top:16px">
+   <div class="card rv d1"><h3>Inspect every 5 years</h3><p>Periodic structural inspection of existing buildings, with old high-rises first.</p></div>
+   <div class="card rv d1"><h3>Digitize approvals</h3><p>Short, parameter-based e-submission that checks bye-law compliance and speeds up every stakeholder.</p></div>
+   <div class="card rv d2"><h3>Issue do's &amp; don'ts</h3><p>A clear checklist for owners, architects, engineers and contractors, strictly enforced.</p></div>
+   <div class="card rv d2"><h3>Track every permit</h3><p>Follow approved projects through progress, completion and possession, with quality checks along the way.</p></div>
+   <div class="card rv d3"><h3>Qualified professionals</h3><p>Clients appoint qualified architects and engineers for design and supervision, and offenders are prosecuted.</p></div>
+   <div class="card rv d3"><h3>Simpler emergency response</h3><p>Fund and monitor emergency agencies, cut bureaucracy, and build public awareness in cities and villages.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="s">
+ <div class="in">
+  <div class="k rv">Conclusion</div>
+  <h1 class="rv d1">Failures are kept quiet. <em>That's why they repeat.</em></h1>
+  <p class="lead rv d2" style="margin-top:22px">The best way to prevent the next collapse is to face the last one: name the causes openly, inspect buildings on a schedule, and make the legal process short and digital, so following the rules is easier than bending them.</p>
+  <div class="meta rv d3"><a class="chip" href="../#research" style="text-decoration:none;border-color:var(--a);color:#fff">← Back to the route</a><span class="chip">Roshan Raj Kantharaja · B.Arch, REVA University</span></div>
+ </div>
+</section>
+
+</main>
+
+<script>
+/* trend chart */
+(function(){
+ const yrs=[2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015];
+ const inc=[2423,2270,2325,2096,2551,2309,2490,3025,2722,2677,3125,2764,3074,1833,1830];
+ const dth=[3119,2216,2376,2169,2718,2399,2623,2833,2847,2682,3161,2682,2832,1821,1885];
+ const W=1000,H=360,L=60,R=20,T=20,B=40,max=3500;
+ const x=i=>L+i*(W-L-R)/(yrs.length-1),y=v=>T+(H-T-B)*(1-v/max);
+ let g='';
+ for(let v=0;v<=3500;v+=500){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(110,190,255,.1)"/><text x="${L-10}" y="${y(v)+4}" fill="#6c7a8b" font-size="12" text-anchor="end">${v/1000}k</text>`}
+ yrs.forEach((yr,i)=>{g+=`<text x="${x(i)}" y="${H-12}" fill="#6c7a8b" font-size="12" text-anchor="middle">${String(yr).slice(2)}</text>`});
+ const path=a=>a.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ');
+ [[inc,'#ff8a4c'],[dth,'#ff5c7a']].forEach(([a,c])=>{
+   g+=`<path class="ln" d="${path(a)}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px ${c})"/>`;
+   a.forEach((v,i)=>g+=`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${c}"><title>${yrs[i]}: ${v.toLocaleString()}</title></circle>`)});
+ g+=`<text x="${x(10)}" y="${y(3161)-14}" fill="#fff" font-size="12" text-anchor="middle">3,161 deaths</text>`;
+ document.getElementById('trend').innerHTML=g;
+ document.querySelectorAll('#trend .ln').forEach(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l;p.style.transition='stroke-dashoffset 1.6s ease'});
+})();
+/* deck nav */
+const deck=document.getElementById('deck'),S=[...document.querySelectorAll('.s')],N=S.length;
+const dots=document.getElementById('dots');
+dots.innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join('');
+const D=[...dots.children];
+const pad=n=>String(n).padStart(2,'0');
+let cur=0;
+function go(i){i=Math.max(0,Math.min(N-1,i));S[i].scrollIntoView({behavior:'smooth'})}
+D.forEach((d,i)=>d.onclick=()=>go(i));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(cur-1)}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.5){
+  const i=S.indexOf(e.target);cur=i;e.target.classList.add('on');
+  D.forEach((d,k)=>d.classList.toggle('on',k===i));
+  document.getElementById('count').textContent=pad(i+1)+' / '+pad(N);
+  document.getElementById('prog').style.width=((i+1)/N*100)+'%';
+  e.target.querySelectorAll('.ln').forEach(p=>p.style.strokeDashoffset=0);
+}}),{root:deck,threshold:[.5]});
+S.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
