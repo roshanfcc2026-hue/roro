@@ -293,6 +293,23 @@ body{background:var(--bg);color:var(--ink)}
 .rack .astats span{font-size:9.5px}
 .rack.side .pc.multi p{-webkit-line-clamp:2}
 .rack .pc .face .art .astats~.yr{display:none}
+.board{position:absolute;left:50%;bottom:clamp(40px,9vh,90px);transform:translate(-50%,0);width:min(940px,calc(100vw - 32px));text-align:center;transition:opacity .6s,transform .6s;z-index:4}
+.board.off{opacity:0;transform:translate(-50%,24px);pointer-events:none}
+.who2{display:flex;justify-content:center;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.who2 b{font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);font-weight:600;color:#fff}
+.who2 span{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6fd9a8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;background:rgba(7,12,19,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(25,230,140,.08);overflow:hidden}
+.stats div{padding:18px 12px 16px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:var(--mono);font-size:clamp(24px,3.2vw,40px);font-weight:700;color:#19e68c;text-shadow:0 0 22px rgba(25,230,140,.45);letter-spacing:-.02em}
+.stats span{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.go2{margin-top:18px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6fd9a8}
+.go2 i{display:inline-block;font-style:normal;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+#map .stop .sp{transform:scale(0);opacity:0;transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.2,1.5,.4,1),opacity .35s}
+#map .stop.pop .sp{transform:scale(1);opacity:1}
+.hint{display:none}
+@media (max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.board{bottom:28px}}
 /* ticker */
 .ticker{position:absolute;left:0;right:0;bottom:0;height:28px;z-index:7;overflow:hidden;border-top:1px solid var(--line);background:rgba(3,6,10,.9);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;white-space:nowrap;display:flex;align-items:center}
 .ticker .tape{display:inline-flex;gap:34px;padding-left:34px;animation:tape 60s linear infinite}
@@ -319,10 +336,16 @@ body{background:var(--bg);color:var(--ink)}
     <div class="vignette"></div>
     <div class="scan"></div>
     <div class="prog" id="prog"></div>
-    <div class="intro" id="intro">
-      <div class="kicker">Roshan Raj Kantharaja · Los Angeles</div>
-      <h1>The route <em>so far.</em></h1>
-      <p>From architecture school in Bengaluru to concrete jobsites in Los Angeles. Scroll to follow the route: at every stop, pick up the postcards and open the work behind them.</p>
+    <div class="intro off" id="intro"></div>
+    <div class="board" id="board">
+      <div class="who2"><b>Roshan Raj Kantharaja</b><span>Project Engineer · Los Angeles</span></div>
+      <div class="stats">
+        <div><b data-to="1.2" data-dec="1" data-suf="M+">0</b><span>Square feet built</span></div>
+        <div><b data-to="200" data-pre="$" data-suf="M+">0</b><span>Project value</span></div>
+        <div><b data-to="19">0</b><span>Projects tracked</span></div>
+        <div><b data-to="5" data-suf="+">0</b><span>Years in the field</span></div>
+      </div>
+      <div class="go2">Scroll to begin the route <i>↓</i></div>
     </div>
     <div id="chaps"></div>
     <div id="racks"></div>
@@ -473,6 +496,7 @@ let d=`M${STOPS[0][0]-260} ${STOPS[0][1]+300} Q${STOPS[0][0]-200} ${STOPS[0][1]+
 const segDs=[`M${STOPS[0][0]-260} ${STOPS[0][1]+300} Q${STOPS[0][0]-200} ${STOPS[0][1]+40} ${STOPS[0][0]} ${STOPS[0][1]}`];
 for(let k=0;k<N-1;k++){const s=seg(STOPS[k],STOPS[k+1],k);d+=' '+s;segDs.push(`M${STOPS[k][0]} ${STOPS[k][1]} ${s}`)}
 g+=`<path d="${d}" fill="none" stroke="rgba(230,240,247,.18)" stroke-width="5" stroke-dasharray="2 16" stroke-linecap="round"/>`;
+g+=`<path id="preview" d="${d}" fill="none" stroke="#19e68c" stroke-width="3" stroke-linecap="round" opacity=".28"/>`;
 g+=`<path id="trail" d="${d}" fill="none" stroke="#19e68c" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>`;
 g+=`<mask id="reveal"><path id="revealPath" d="${d}" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask>`;
 /* stops */
@@ -486,11 +510,11 @@ const ICON0={
 };
 const ICON={};for(const k in ICON0)ICON[k]=ICON0[k].replace(/#fff/g,'#070c13');
 CH.forEach((ch,k)=>{const [x,y]=STOPS[k];
-  g+=`<g class="stop" id="stop${k}" transform="translate(${x} ${y})" style="color:${ch.c}">
+  g+=`<g class="stop" id="stop${k}" transform="translate(${x} ${y})" style="color:${ch.c}"><g class="sp">
    <circle r="120" fill="${ch.c}" opacity=".10"/><circle r="104" fill="none" stroke="${ch.c}" stroke-width="1.5" stroke-dasharray="3 9" opacity=".7"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/></circle><circle r="78" fill="#070c13" stroke="${ch.c}" stroke-width="3" filter="url(#glow)"/>
    <circle r="62" fill="${ch.c}"/><g style="color:${ch.c}">${ICON[ch.key]}</g>
    <text y="128" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="34" fill="#9fb3c8">${esc(ch.region)}</text>
-   <text y="-96" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="22" letter-spacing="4" fill="${ch.c}" filter="url(#glow)">${ch.n} · ${esc(ch.label.toUpperCase())}</text></g>`});
+   <text y="-96" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="22" letter-spacing="4" fill="${ch.c}" filter="url(#glow)">${ch.n} · ${esc(ch.label.toUpperCase())}</text></g></g>`});
 /* traveler */
 g+=`<g id="trav"><circle r="20" fill="#19e68c" filter="url(#glow)"/><circle r="8" fill="#05080d"/><circle r="34" fill="none" stroke="#19e68c" stroke-width="2" opacity=".6"><animate attributeName="r" values="24;48" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="1.6s" repeatCount="indefinite"/></circle></g>`;
 svg.innerHTML=g;
@@ -574,7 +598,9 @@ function frame(){
   const st=state();
   $('prog').style.width=(st.t*100)+'%';
   $('hint').style.opacity=st.y>30?0:1;
-  $('intro').classList.toggle('off',st.u>INTRO*0.55);
+  const intro=st.u<INTRO*0.35;
+  $('board').classList.toggle('off',!intro||!introDone);
+  if(!intro)popAll();
   $('pp').classList.toggle('show',st.u>INTRO*0.55&&st.t<1);
   revealPath.style.strokeDashoffset=TOTAL-st.len;
   const pt=trail.getPointAtLength(Math.max(st.len,0.01));
@@ -595,7 +621,8 @@ function frame(){
   const side2=st.act>=0&&CH[st.act].cards.length===2&&CH[st.act].key!=='mail'&&W>1100;
   const fx=mobile?.5:(solo?.4:side2?.24:st.act>=0?.66:.5), fy=mobile?.42:(solo?.8:side2?.76:st.act>=0?.36:.42);
   trav.style.opacity=st.act>=0?0:1;
-  tgt={s,x:W*fx-pt.x*s,y:Hh*fy-pt.y*s};
+  if(intro){const so=mobile?W/3500*0.98:Math.min(W/3700,Hh/2000)*1.0;tgt={s:so,x:W/2-1750*so,y:Hh*(mobile?.34:.37)-900*so}}
+  else tgt={s,x:W*fx-pt.x*s,y:Hh*fy-pt.y*s};
   if(!looping){looping=true;requestAnimationFrame(loop)}
 }
 function loop(){
@@ -606,7 +633,20 @@ function loop(){
 let raf=0;const onScroll=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;frame()})};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 (function(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(!h)return;const k=CH.findIndex(c=>c.label.toLowerCase()===h||c.key===h);if(k>=0){document.documentElement.style.scrollBehavior='auto';const H=route.offsetHeight-innerHeight;scrollTo(0,route.offsetTop+H*((INTRO+k+0.15)/unitsTotal())+2);document.documentElement.style.scrollBehavior=''}})();
-frame();cam={...tgt};svg.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;
+/* ---------- opening: map draws itself, then the stats board ---------- */
+let introDone=false;
+const pv=$('preview'),PL=pv.getTotalLength();pv.style.strokeDasharray=PL;pv.style.strokeDashoffset=PL;
+const stopG=[...document.querySelectorAll('#map .stop')];
+function popAll(){stopG.forEach(g=>g.classList.add('pop'))}
+function countUp(){document.querySelectorAll('#board [data-to]').forEach(el=>{const to=+el.dataset.to,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';const t0=performance.now();
+  (function step(t){const k=Math.min((t-t0)/1400,1),e=1-Math.pow(1-k,3);el.textContent=pre+(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)})(t0)})}
+function playIntro(){
+  requestAnimationFrame(()=>{pv.style.transition='stroke-dashoffset 2.4s cubic-bezier(.45,.05,.25,1)';pv.style.strokeDashoffset=0});
+  const fr=STOPLEN.map(l=>l/PL);
+  stopG.forEach((g,k)=>setTimeout(()=>g.classList.add('pop'),300+fr[k]*2200));
+  setTimeout(()=>{introDone=true;countUp();frame()},2500);
+}
+frame();cam={...tgt};playIntro();svg.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;
 </script>
 </body>
 </html>
