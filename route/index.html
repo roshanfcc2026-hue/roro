@@ -316,6 +316,8 @@ body{background:var(--bg);color:var(--ink)}
 .begin:hover i{transform:translateX(4px)}
 @keyframes glowp{50%{box-shadow:0 0 0 12px rgba(25,230,140,.06),0 0 46px rgba(25,230,140,.6)}}
 .board .go2{margin-top:12px;font-size:11px;opacity:.75}
+.chap.mini{width:auto;padding:12px 20px 12px 22px}
+.chap.mini .facts{display:none}
 /* ticker */
 .ticker{position:absolute;left:0;right:0;bottom:0;height:28px;z-index:7;overflow:hidden;border-top:1px solid var(--line);background:rgba(3,6,10,.9);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;white-space:nowrap;display:flex;align-items:center}
 .ticker .tape{display:inline-flex;gap:34px;padding-left:34px;animation:tape 60s linear infinite}
@@ -420,10 +422,10 @@ const CH=[
    {t:'Kryptonate',d:'Co-founded for the LA Wildfire Recovery Challenge: connecting victims, donors and aid groups with real-time fund tracking.',art:'Kryptonate',y:'2025'},
    {t:'datadash_',d:'A consent-based data wallet: license your own data to AI builders and keep 90%. USC × Techstars top 10.',art:'datadash_',y:'2024',u:ART('MG6ZdjBtwVb33CQ6tQqvew')}
   ]},
- {key:'res',n:'04',label:'Research',region:'Research Ridge',years:'B.Arch – now',c:'#b98cff',c2:'#3b1f6e',
-  title:'Testing the tools',
-  p:'From why buildings in India fail and who should stop it, studied in architecture school, to whether AI assistants hold the line on real construction problems when people push back.',
-  facts:[['240','Test runs'],['4','AI models'],['15','Field scenarios']],
+ {key:'res',n:'04',label:'Research',region:'Research Ridge',years:'',c:'#b98cff',c2:'#3b1f6e',
+  title:'',
+  p:'',
+  facts:[],
   cards:[
    {t:'Do AI assistants hold the line under pressure?',d:'240 test runs across ChatGPT, Claude, Gemini and Grok on 15 real field scenarios. Schedule and authority pressure caused no failures; a demand for a one-word “yes or no” caused every one. Site Guard is the fix: it separates the pressure from the question and keeps the blocking issue in the answer.',art:'AI under pressure',stats:[['240','runs'],['4','models'],['15','scenarios']],y:'2026',
     links:[['Research dashboard & analytics',ART('Bt2nbDGSVU6yD3oWchGfxz')],['Read the report',ART('SCetLyUkkZLogEtsw73uYS')],['View Site Guard prototype',ART('5BELBJL6XzPfjnXCUezyQ6')]]},
@@ -535,7 +537,7 @@ revealPath.style.strokeDasharray=TOTAL;revealPath.style.strokeDashoffset=TOTAL;
 /* ---------- overlays ---------- */
 $('stops').innerHTML=CH.map((c,k)=>`<button data-stop="${k}" style="--c:${c.c}" aria-label="Jump to ${esc(c.label)}"><i></i>${c.label}</button>`).join('');
 const stopBtns=[...document.querySelectorAll('.stops button')];
-$('chaps').innerHTML=CH.map((ch,k)=>`<div class="chap${ch.portrait?' about':''}" style="--c:${ch.c}"><div class="kicker"><b>${ch.n}</b>${esc(ch.label)}${ch.portrait?'':' · '+esc(ch.years)}</div>${ch.portrait?`<div class="who"><img src="img/${ch.portrait}.jpg" alt="Roshan Raj Kantharaja"><div><h2>${esc(ch.title)}</h2><div class="tagline">${esc(ch.years)}</div></div></div>`:`<h2>${esc(ch.title)}</h2>`}<p>${esc(ch.p)}</p>${ch.p2?`<p class="p2">${esc(ch.p2)}</p>`:''}${ch.tags?`<div class="tags2">${ch.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${ch.portrait?`<a class="pill solid cv" href="https://roshanfcc2026-hue.github.io/roro/ai-portfolio/Roshan_Raj_Kantharaja_Resume.pdf" target="_blank" rel="noopener">See résumé ↗</a>`:''}${ch.facts.length?'':''}<div class="facts">${ch.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div></div>`).join('');
+$('chaps').innerHTML=CH.map((ch,k)=>`<div class="chap${ch.portrait?' about':''}${!ch.title&&!ch.p?' mini':''}" style="--c:${ch.c}"><div class="kicker"><b>${ch.n}</b>${esc(ch.label)}${ch.portrait||!ch.years?'':' · '+esc(ch.years)}</div>${ch.portrait?`<div class="who"><img src="img/${ch.portrait}.jpg" alt="Roshan Raj Kantharaja"><div><h2>${esc(ch.title)}</h2><div class="tagline">${esc(ch.years)}</div></div></div>`:(ch.title?`<h2>${esc(ch.title)}</h2>`:'')}${ch.p?`<p>${esc(ch.p)}</p>`:''}${ch.p2?`<p class="p2">${esc(ch.p2)}</p>`:''}${ch.tags?`<div class="tags2">${ch.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${ch.portrait?`<a class="pill solid cv" href="https://roshanfcc2026-hue.github.io/roro/ai-portfolio/Roshan_Raj_Kantharaja_Resume.pdf" target="_blank" rel="noopener">See résumé ↗</a>`:''}${ch.facts.length?'':''}<div class="facts">${ch.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div></div>`).join('');
 $('racks').innerHTML=CH.map(ch=>`<div class="rack${ch.portrait||(ch.cards.length===2&&ch.key!=='mail')?' side':''}${ch.key==='mail'?' mid':''}${ch.cards.length===1?' solo':''}">${ch.cards.map((c,i)=>card(ch,c,i,true)).join('')}</div>`).join('');
 $('rail').innerHTML=CH.map((ch,k)=>`<button data-i="${k}" style="--c:${ch.c}" aria-label="Go to ${esc(ch.label)}"><span class="lbl">${esc(ch.label)}</span><span class="n">${ch.n}</span></button>`).join('');
 $('legs').innerHTML=CH.filter(ch=>ch.cards.length).map(ch=>`<div class="leg" style="--c:${ch.c}"><div class="leg-h"><b>Stop ${ch.n} · ${esc(ch.label)}</b><h3>${esc(ch.title)}</h3><span>${esc(ch.years)}</span></div><div class="grid${ch.key==='mail'?' mid':''}">${ch.cards.map((c,i)=>card(ch,c,i,false)).join('')}</div></div>`).join('');
