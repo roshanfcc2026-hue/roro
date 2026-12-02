@@ -433,8 +433,8 @@ const CH=[
   ]},
  {key:'con',n:'05',label:'Construction',region:'Site City',years:'2024 – now',c:'#19e68c',c2:'#08563a',
   title:'Project Engineer',
-  p:'19 projects · 142,680 CY · 212 RFIs · 169 submittals · 23 schedules. Project engineering for multi-story concrete construction across Los Angeles and San Diego, covering quantity takeoffs, cost and production tracking, change management and CPM scheduling, from podium decks and post-tensioned garages to mid-rise residential towers.',
-  facts:[['19','Projects tracked'],['142,680','Invoiced CY'],['23','Schedules']],
+  p:'19 projects · 212 RFIs · 169 submittals · 23 schedules. Project engineering for multi-story concrete construction across Los Angeles and San Diego, covering quantity takeoffs, cost and production tracking, change management and CPM scheduling, from podium decks and post-tensioned garages to mid-rise residential towers.',
+  facts:[['19','Projects tracked'],['212','RFIs managed'],['23','Schedules']],
   cards:[
    {t:'Ferrocrete projects',d:'Multi-story concrete work across Los Angeles and San Pedro, project by project.',img:'neptune',y:'2026',u:RR+'ferrocrete/'},
    {t:'Project controls portfolio',d:'Dashboards, cost control, scheduling, preconstruction and document control in one place.',img:'astreet',y:'2026',u:ART('WQ9KemPaAYkq8hHsYh9mWd')},
@@ -539,7 +539,7 @@ $('stamps').innerHTML=CH.map(ch=>`<span class="st" style="--c:${ch.c}" title="${
 const chapEls=[...document.querySelectorAll('.chap')],rackEls=[...document.querySelectorAll('.rack')],railEls=[...document.querySelectorAll('.rail button')];
 
 /* ---------- ticker ---------- */
-const TK=[['RRK.EDU','M.S. CM · USC','▲ 2023–25'],['RRK.ARCH','B.ARCH · REVA','▲ 2017–22'],['PILOT','240 RUNS','▲ 4 MODELS'],['P4.FORMAT','30/40 PASS','▼ 10 FAIL'],['CY.INVOICED','142,680','▲'],['JOBS','19 TRACKED','▲'],['TICKETS','12,642 PARSED','▲'],['SCHEDULES','23 OUTBUILD','▲'],['BEI/SPI','LIVE CHECKS','▲'],['USCxTECHSTARS','TOP 10','▲'],['LEED','GREEN ASSOC.','▲'],['STATUS','OPEN TO ROLES','▲ LA']];
+const TK=[['RRK.EDU','M.S. CM · USC','▲ 2023–25'],['RRK.ARCH','B.ARCH · REVA','▲ 2017–22'],['PILOT','240 RUNS','▲ 4 MODELS'],['P4.FORMAT','30/40 PASS','▼ 10 FAIL'],['JOBS','19 TRACKED','▲'],['TICKETS','12,642 PARSED','▲'],['SCHEDULES','23 OUTBUILD','▲'],['BEI/SPI','LIVE CHECKS','▲'],['USCxTECHSTARS','TOP 10','▲'],['LEED','GREEN ASSOC.','▲'],['STATUS','OPEN TO ROLES','▲ LA']];
 const tk=TK.map(t=>`<span>${t[0]}<b>${t[1]}</b><i class="${t[2][0]==='▼'?'dn':''}">${t[2]}</i></span>`).join('');
 
 /* ---------- passport ---------- */
